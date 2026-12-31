@@ -1,0 +1,4569 @@
+{
+  "log": {
+    "level": "warn",
+    "timestamp": true
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "dns-remote",
+        "detour": "ᴛɢ➜@sorenab1",
+        "server": "8.8.8.8"
+      },
+      {
+        "type": "udp",
+        "tag": "dns-direct",
+        "server": "178.22.122.100",
+        "server_port": 53
+      },
+      {
+        "type": "fakeip",
+        "tag": "dns-fake",
+        "inet4_range": "198.18.0.0/15",
+        "inet6_range": "fc00::/18"
+      }
+    ],
+    "rules": [
+      {
+        "domain": "raw.githubusercontent.com",
+        "server": "dns-direct"
+      },
+      {
+        "rule_set": [
+          "geosite-malware",
+          "geosite-phishing",
+          "geosite-cryptominers",
+          "geosite-category-ads-all"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": "geosite-ir",
+        "server": "dns-direct"
+      },
+      {
+        "clash_mode": "@SORENAB1",
+        "server": "dns-remote"
+      },
+      {
+        "inbound": "tun-in",
+        "query_type": [
+          "A",
+          "AAAA"
+        ],
+        "server": "dns-fake"
+      }
+    ],
+    "strategy": "prefer_ipv4",
+    "independent_cache": true
+  },
+  "ntp": {
+    "enabled": true,
+    "interval": "30m0s",
+    "server": "time.cloudflare.com",
+    "server_port": 123,
+    "domain_resolver": "dns-direct"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "mtu": 1500,
+      "address": [
+        "172.18.0.1/30",
+        "fdfe:dcba:9876::1/126"
+      ],
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "mixed",
+      "endpoint_independent_nat": true
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "0.0.0.0",
+      "listen_port": 2080
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "ᴛɢ➜@sorenab1",
+      "outbounds": [
+        "🛩 Auto Pilot",
+        "🇳🇱 @sorenab1 🔺 01",
+        "🇪🇺 @sorenab1 🔺 02",
+        "🇪🇺 @sorenab1 🔺 03",
+        "🇩🇪 @sorenab1 🔺 04",
+        "🇳🇱 @sorenab1 🔺 05",
+        "🇺🇸 @sorenab1 🔺 06",
+        "🇸🇪 @sorenab1 🔺 07",
+        "🇳🇱 @sorenab1 🔺 08",
+        "🇺🇸 @sorenab1 🔺 09",
+        "🇫🇮 @sorenab1 🔺 11",
+        "🇸🇪 @sorenab1 🔺 12",
+        "🇳🇱 @sorenab1 🔺 13",
+        "🇺🇸 @sorenab1 🔺 15",
+        "🇪🇺 @sorenab1 🔺 16",
+        "🇩🇪 @sorenab1 🔺 17",
+        "🇮🇪 @sorenab1 🔺 18",
+        "🇺🇸 @sorenab1 🔺 19",
+        "🇪🇺 @sorenab1 🔺 20",
+        "🇮🇪 @sorenab1 🔺 22",
+        "🇳🇱 @sorenab1 🔺 23",
+        "🇺🇸 @sorenab1 🔺 24",
+        "🇳🇱 @sorenab1 🔺 25",
+        "🇩🇪 @sorenab1 🔺 27",
+        "🇳🇱 @sorenab1 🔺 29",
+        "🇺🇸 @sorenab1 🔺 30",
+        "🇹🇷 @sorenab1 🔺 31",
+        "🇺🇸 @sorenab1 🔺 32",
+        "🇰🇿 @sorenab1 🔺 33",
+        "🇬🇧 @sorenab1 🔺 35",
+        "🇷🇴 @sorenab1 🔺 37",
+        "🇪🇪 @sorenab1 🔺 38",
+        "🇪🇺 @sorenab1 🔺 39",
+        "🇳🇱 @sorenab1 🔺 40",
+        "🇫🇮 @sorenab1 🔺 42",
+        "🇩🇪 @sorenab1 🔺 43",
+        "🇩🇪 @sorenab1 🔺 44",
+        "🇫🇷 @sorenab1 🔺 45",
+        "🇸🇪 @sorenab1 🔺 46",
+        "🇳🇱 @sorenab1 🔺 48",
+        "🇬🇧 @sorenab1 🔺 50",
+        "🇩🇪 @sorenab1 🔺 51",
+        "🇹🇷 @sorenab1 🔺 52",
+        "🇺🇸 @sorenab1 🔺 53",
+        "🇩🇪 @sorenab1 🔺 54",
+        "🇸🇬 @sorenab1 🔺 55",
+        "🇺🇸 @sorenab1 🔺 56",
+        "🇪🇺 @sorenab1 🔺 57",
+        "🇫🇷 @sorenab1 🔺 58",
+        "🇺🇸 @sorenab1 🔺 60",
+        "🇺🇸 @sorenab1 🔺 61",
+        "🇳🇱 @sorenab1 🔺 62",
+        "🇳🇱 @sorenab1 🔺 64",
+        "🇺🇸 @sorenab1 🔺 65",
+        "🇺🇸 @sorenab1 🔺 66",
+        "🇸🇰 @sorenab1 🔺 67",
+        "🇨🇦 @sorenab1 🔺 68",
+        "🇪🇺 @sorenab1 🔺 69",
+        "🇺🇸 @sorenab1 🔺 70",
+        "🇷🇺 @sorenab1 🔺 71",
+        "🇺🇸 @sorenab1 🔺 73",
+        "🇩🇪 @sorenab1 🔺 74",
+        "🇸🇪 @sorenab1 🔺 76",
+        "🇺🇸 @sorenab1 🔺 77",
+        "🇹🇷 @sorenab1 🔺 78",
+        "🇺🇸 @sorenab1 🔺 80",
+        "🇺🇸 @sorenab1 🔺 81",
+        "🇪🇺 @sorenab1 🔺 82",
+        "🇮🇪 @sorenab1 🔺 85",
+        "🇫🇮 @sorenab1 🔺 86",
+        "🇩🇪 @sorenab1 🔺 87",
+        "🇰🇷 @sorenab1 🔺 88",
+        "🇹🇷 @sorenab1 🔺 90",
+        "🇹🇷 @sorenab1 🔺 91",
+        "🇸🇰 @sorenab1 🔺 93",
+        "🇩🇪 @sorenab1 🔺 94",
+        "🇺🇸 @sorenab1 🔺 95",
+        "🇩🇪 @sorenab1 🔺 96",
+        "🇮🇳 @sorenab1 🔺 97",
+        "🇺🇸 @sorenab1 🔺 98",
+        "🇩🇪 @sorenab1 🔺 99",
+        "🇺🇸 @sorenab1 🔺 100",
+        "🇫🇷 @sorenab1 🔺 101",
+        "🇺🇸 @sorenab1 🔺 102",
+        "🇺🇸 @sorenab1 🔺 104",
+        "🇩🇪 @sorenab1 🔺 105",
+        "🇺🇸 @sorenab1 🔺 107",
+        "🇺🇸 @sorenab1 🔺 109",
+        "🇺🇸 @sorenab1 🔺 110",
+        "🇪🇸 @sorenab1 🔺 111",
+        "🇪🇺 @sorenab1 🔺 112",
+        "🇺🇸 @sorenab1 🔺 114",
+        "🇺🇸 @sorenab1 🔺 116",
+        "🇺🇸 @sorenab1 🔺 117",
+        "🇪🇸 @sorenab1 🔺 118",
+        "🇸🇪 @sorenab1 🔺 119",
+        "🇺🇸 @sorenab1 🔺 121",
+        "🇺🇸 @sorenab1 🔺 122",
+        "🇷🇴 @sorenab1 🔺 123",
+        "🇺🇸 @sorenab1 🔺 124",
+        "🇨🇦 @sorenab1 🔺 125",
+        "🇺🇸 @sorenab1 🔺 127",
+        "🇸🇪 @sorenab1 🔺 128",
+        "🇺🇸 @sorenab1 🔺 129",
+        "🇺🇸 @sorenab1 🔺 131",
+        "🇺🇸 @sorenab1 🔺 135",
+        "🇪🇺 @sorenab1 🔺 136",
+        "🇺🇸 @sorenab1 🔺 137",
+        "🇺🇸 @sorenab1 🔺 138",
+        "🇺🇸 @sorenab1 🔺 139",
+        "🇰🇿 @sorenab1 🔺 142",
+        "🇪🇺 @sorenab1 🔺 143",
+        "🇹🇷 @sorenab1 🔺 144",
+        "🇪🇺 @sorenab1 🔺 145",
+        "🇪🇺 @sorenab1 🔺 146",
+        "🇩🇪 @sorenab1 🔺 147",
+        "🇺🇸 @sorenab1 🔺 148",
+        "🇧🇷 @sorenab1 🔺 149",
+        "🇪🇺 @sorenab1 🔺 151",
+        "🇪🇺 @sorenab1 🔺 152",
+        "🇪🇺 @sorenab1 🔺 153",
+        "🇪🇺 @sorenab1 🔺 156",
+        "🇪🇺 @sorenab1 🔺 157",
+        "🇪🇺 @sorenab1 🔺 158",
+        "🇪🇺 @sorenab1 🔺 159",
+        "🇪🇺 @sorenab1 🔺 160",
+        "🇪🇺 @sorenab1 🔺 161",
+        "🇪🇺 @sorenab1 🔺 162",
+        "🇩🇪 @sorenab1 🔺 163",
+        "🇸🇪 @sorenab1 🔺 164",
+        "🇮🇪 @sorenab1 🔺 165",
+        "🇬🇧 @sorenab1 🔺 166",
+        "🇳🇱 @sorenab1 🔺 170",
+        "🇦🇹 @sorenab1 🔺 171",
+        "🇹🇷 @sorenab1 🔺 172",
+        "🇪🇺 @sorenab1 🔺 174",
+        "🇩🇪 @sorenab1 🔺 175",
+        "🇳🇱 @sorenab1 🔺 176",
+        "🇺🇸 @sorenab1 🔺 178",
+        "🇷🇺 @sorenab1 🔺 179",
+        "🇺🇸 @sorenab1 🔺 181",
+        "🇹🇷 @sorenab1 🔺 182",
+        "🇺🇸 @sorenab1 🔺 183",
+        "🇸🇬 @sorenab1 🔺 184",
+        "🇺🇸 @sorenab1 🔺 185",
+        "🇳🇱 @sorenab1 🔺 189",
+        "🇺🇸 @sorenab1 🔺 191",
+        "🇺🇸 @sorenab1 🔺 192",
+        "🇪🇺 @sorenab1 🔺 193",
+        "🇺🇸 @sorenab1 🔺 194",
+        "🇺🇸 @sorenab1 🔺 195",
+        "🇺🇸 @sorenab1 🔺 196",
+        "🇺🇸 @sorenab1 🔺 197",
+        "🇫🇷 @sorenab1 🔺 198",
+        "🇫🇷 @sorenab1 🔺 199",
+        "🇪🇸 @sorenab1 🔺 200",
+        "🇦🇲 @sorenab1 🔺 201",
+        "🇺🇸 @sorenab1 🔺 202",
+        "🇺🇸 @sorenab1 🔺 204",
+        "🇺🇸 @sorenab1 🔺 205",
+        "🇺🇸 @sorenab1 🔺 206",
+        "🇺🇸 @sorenab1 🔺 207",
+        "🇺🇸 @sorenab1 🔺 208",
+        "🇺🇸 @sorenab1 🔺 209",
+        "🇺🇸 @sorenab1 🔺 210",
+        "🇺🇸 @sorenab1 🔺 211",
+        "🇺🇸 @sorenab1 🔺 212",
+        "🇭🇰 @sorenab1 🔺 216",
+        "🇪🇺 @sorenab1 🔺 217",
+        "🇰🇿 @sorenab1 🔺 218",
+        "🇺🇸 @sorenab1 🔺 221",
+        "🇺🇸 @sorenab1 🔺 224",
+        "🇺🇸 @sorenab1 🔺 225",
+        "🇺🇸 @sorenab1 🔺 227",
+        "🇪🇺 @sorenab1 🔺 228a",
+        "🇺🇸 @sorenab1 🔺 229",
+        "🇺🇸 @sorenab1 🔺 231",
+        "🇫🇷 @sorenab1 🔺 232",
+        "🇺🇸 @sorenab1 🔺 233",
+        "🇺🇸 @sorenab1 🔺 234",
+        "🇺🇸 @sorenab1 🔺 235",
+        "🇺🇸 @sorenab1 🔺 236",
+        "🇺🇸 @sorenab1 🔺 237",
+        "🇺🇸 @sorenab1 🔺 238",
+        "🇺🇸 @sorenab1 🔺 240",
+        "🇷🇺 @sorenab1 🔺 241",
+        "🇺🇸 @sorenab1 🔺 242",
+        "🇺🇸 @sorenab1 🔺 243",
+        "🇺🇸 @sorenab1 🔺 244"
+      ]
+    },
+    {
+      "type": "urltest",
+      "tag": "🛩 Auto Pilot",
+      "outbounds": [
+        "🇳🇱 @sorenab1 🔺 01",
+        "🇪🇺 @sorenab1 🔺 02",
+        "🇪🇺 @sorenab1 🔺 03",
+        "🇩🇪 @sorenab1 🔺 04",
+        "🇳🇱 @sorenab1 🔺 05",
+        "🇺🇸 @sorenab1 🔺 06",
+        "🇸🇪 @sorenab1 🔺 07",
+        "🇳🇱 @sorenab1 🔺 08",
+        "🇺🇸 @sorenab1 🔺 09",
+        "🇫🇮 @sorenab1 🔺 11",
+        "🇸🇪 @sorenab1 🔺 12",
+        "🇳🇱 @sorenab1 🔺 13",
+        "🇺🇸 @sorenab1 🔺 15",
+        "🇪🇺 @sorenab1 🔺 16",
+        "🇩🇪 @sorenab1 🔺 17",
+        "🇮🇪 @sorenab1 🔺 18",
+        "🇺🇸 @sorenab1 🔺 19",
+        "🇪🇺 @sorenab1 🔺 20",
+        "🇮🇪 @sorenab1 🔺 22",
+        "🇳🇱 @sorenab1 🔺 23",
+        "🇺🇸 @sorenab1 🔺 24",
+        "🇳🇱 @sorenab1 🔺 25",
+        "🇩🇪 @sorenab1 🔺 27",
+        "🇳🇱 @sorenab1 🔺 29",
+        "🇺🇸 @sorenab1 🔺 30",
+        "🇹🇷 @sorenab1 🔺 31",
+        "🇺🇸 @sorenab1 🔺 32",
+        "🇰🇿 @sorenab1 🔺 33",
+        "🇬🇧 @sorenab1 🔺 35",
+        "🇷🇴 @sorenab1 🔺 37",
+        "🇪🇪 @sorenab1 🔺 38",
+        "🇪🇺 @sorenab1 🔺 39",
+        "🇳🇱 @sorenab1 🔺 40",
+        "🇫🇮 @sorenab1 🔺 42",
+        "🇩🇪 @sorenab1 🔺 43",
+        "🇩🇪 @sorenab1 🔺 44",
+        "🇫🇷 @sorenab1 🔺 45",
+        "🇸🇪 @sorenab1 🔺 46",
+        "🇳🇱 @sorenab1 🔺 48",
+        "🇬🇧 @sorenab1 🔺 50",
+        "🇩🇪 @sorenab1 🔺 51",
+        "🇹🇷 @sorenab1 🔺 52",
+        "🇺🇸 @sorenab1 🔺 53",
+        "🇩🇪 @sorenab1 🔺 54",
+        "🇸🇬 @sorenab1 🔺 55",
+        "🇺🇸 @sorenab1 🔺 56",
+        "🇪🇺 @sorenab1 🔺 57",
+        "🇫🇷 @sorenab1 🔺 58",
+        "🇺🇸 @sorenab1 🔺 60",
+        "🇺🇸 @sorenab1 🔺 61",
+        "🇳🇱 @sorenab1 🔺 62",
+        "🇳🇱 @sorenab1 🔺 64",
+        "🇺🇸 @sorenab1 🔺 65",
+        "🇺🇸 @sorenab1 🔺 66",
+        "🇸🇰 @sorenab1 🔺 67",
+        "🇨🇦 @sorenab1 🔺 68",
+        "🇪🇺 @sorenab1 🔺 69",
+        "🇺🇸 @sorenab1 🔺 70",
+        "🇷🇺 @sorenab1 🔺 71",
+        "🇺🇸 @sorenab1 🔺 73",
+        "🇩🇪 @sorenab1 🔺 74",
+        "🇸🇪 @sorenab1 🔺 76",
+        "🇺🇸 @sorenab1 🔺 77",
+        "🇹🇷 @sorenab1 🔺 78",
+        "🇺🇸 @sorenab1 🔺 80",
+        "🇺🇸 @sorenab1 🔺 81",
+        "🇪🇺 @sorenab1 🔺 82",
+        "🇮🇪 @sorenab1 🔺 85",
+        "🇫🇮 @sorenab1 🔺 86",
+        "🇩🇪 @sorenab1 🔺 87",
+        "🇰🇷 @sorenab1 🔺 88",
+        "🇹🇷 @sorenab1 🔺 90",
+        "🇹🇷 @sorenab1 🔺 91",
+        "🇸🇰 @sorenab1 🔺 93",
+        "🇩🇪 @sorenab1 🔺 94",
+        "🇺🇸 @sorenab1 🔺 95",
+        "🇩🇪 @sorenab1 🔺 96",
+        "🇮🇳 @sorenab1 🔺 97",
+        "🇺🇸 @sorenab1 🔺 98",
+        "🇩🇪 @sorenab1 🔺 99",
+        "🇺🇸 @sorenab1 🔺 100",
+        "🇫🇷 @sorenab1 🔺 101",
+        "🇺🇸 @sorenab1 🔺 102",
+        "🇺🇸 @sorenab1 🔺 104",
+        "🇩🇪 @sorenab1 🔺 105",
+        "🇺🇸 @sorenab1 🔺 107",
+        "🇺🇸 @sorenab1 🔺 109",
+        "🇺🇸 @sorenab1 🔺 110",
+        "🇪🇸 @sorenab1 🔺 111",
+        "🇪🇺 @sorenab1 🔺 112",
+        "🇺🇸 @sorenab1 🔺 114",
+        "🇺🇸 @sorenab1 🔺 116",
+        "🇺🇸 @sorenab1 🔺 117",
+        "🇪🇸 @sorenab1 🔺 118",
+        "🇸🇪 @sorenab1 🔺 119",
+        "🇺🇸 @sorenab1 🔺 121",
+        "🇺🇸 @sorenab1 🔺 122",
+        "🇷🇴 @sorenab1 🔺 123",
+        "🇺🇸 @sorenab1 🔺 124",
+        "🇨🇦 @sorenab1 🔺 125",
+        "🇺🇸 @sorenab1 🔺 127",
+        "🇸🇪 @sorenab1 🔺 128",
+        "🇺🇸 @sorenab1 🔺 129",
+        "🇺🇸 @sorenab1 🔺 131",
+        "🇺🇸 @sorenab1 🔺 135",
+        "🇪🇺 @sorenab1 🔺 136",
+        "🇺🇸 @sorenab1 🔺 137",
+        "🇺🇸 @sorenab1 🔺 138",
+        "🇺🇸 @sorenab1 🔺 139",
+        "🇰🇿 @sorenab1 🔺 142",
+        "🇪🇺 @sorenab1 🔺 143",
+        "🇹🇷 @sorenab1 🔺 144",
+        "🇪🇺 @sorenab1 🔺 145",
+        "🇪🇺 @sorenab1 🔺 146",
+        "🇩🇪 @sorenab1 🔺 147",
+        "🇺🇸 @sorenab1 🔺 148",
+        "🇧🇷 @sorenab1 🔺 149",
+        "🇪🇺 @sorenab1 🔺 151",
+        "🇪🇺 @sorenab1 🔺 152",
+        "🇪🇺 @sorenab1 🔺 153",
+        "🇪🇺 @sorenab1 🔺 156",
+        "🇪🇺 @sorenab1 🔺 157",
+        "🇪🇺 @sorenab1 🔺 158",
+        "🇪🇺 @sorenab1 🔺 159",
+        "🇪🇺 @sorenab1 🔺 160",
+        "🇪🇺 @sorenab1 🔺 161",
+        "🇪🇺 @sorenab1 🔺 162",
+        "🇩🇪 @sorenab1 🔺 163",
+        "🇸🇪 @sorenab1 🔺 164",
+        "🇮🇪 @sorenab1 🔺 165",
+        "🇬🇧 @sorenab1 🔺 166",
+        "🇳🇱 @sorenab1 🔺 170",
+        "🇦🇹 @sorenab1 🔺 171",
+        "🇹🇷 @sorenab1 🔺 172",
+        "🇪🇺 @sorenab1 🔺 174",
+        "🇩🇪 @sorenab1 🔺 175",
+        "🇳🇱 @sorenab1 🔺 176",
+        "🇺🇸 @sorenab1 🔺 178",
+        "🇷🇺 @sorenab1 🔺 179",
+        "🇺🇸 @sorenab1 🔺 181",
+        "🇹🇷 @sorenab1 🔺 182",
+        "🇺🇸 @sorenab1 🔺 183",
+        "🇸🇬 @sorenab1 🔺 184",
+        "🇺🇸 @sorenab1 🔺 185",
+        "🇳🇱 @sorenab1 🔺 189",
+        "🇺🇸 @sorenab1 🔺 191",
+        "🇺🇸 @sorenab1 🔺 192",
+        "🇪🇺 @sorenab1 🔺 193",
+        "🇺🇸 @sorenab1 🔺 194",
+        "🇺🇸 @sorenab1 🔺 195",
+        "🇺🇸 @sorenab1 🔺 196",
+        "🇺🇸 @sorenab1 🔺 197",
+        "🇫🇷 @sorenab1 🔺 198",
+        "🇫🇷 @sorenab1 🔺 199",
+        "🇪🇸 @sorenab1 🔺 200",
+        "🇦🇲 @sorenab1 🔺 201",
+        "🇺🇸 @sorenab1 🔺 202",
+        "🇺🇸 @sorenab1 🔺 204",
+        "🇺🇸 @sorenab1 🔺 205",
+        "🇺🇸 @sorenab1 🔺 206",
+        "🇺🇸 @sorenab1 🔺 207",
+        "🇺🇸 @sorenab1 🔺 208",
+        "🇺🇸 @sorenab1 🔺 209",
+        "🇺🇸 @sorenab1 🔺 210",
+        "🇺🇸 @sorenab1 🔺 211",
+        "🇺🇸 @sorenab1 🔺 212",
+        "🇭🇰 @sorenab1 🔺 216",
+        "🇪🇺 @sorenab1 🔺 217",
+        "🇰🇿 @sorenab1 🔺 218",
+        "🇺🇸 @sorenab1 🔺 221",
+        "🇺🇸 @sorenab1 🔺 224",
+        "🇺🇸 @sorenab1 🔺 225",
+        "🇺🇸 @sorenab1 🔺 227",
+        "🇪🇺 @sorenab1 🔺 228a",
+        "🇺🇸 @sorenab1 🔺 229",
+        "🇺🇸 @sorenab1 🔺 231",
+        "🇫🇷 @sorenab1 🔺 232",
+        "🇺🇸 @sorenab1 🔺 233",
+        "🇺🇸 @sorenab1 🔺 234",
+        "🇺🇸 @sorenab1 🔺 235",
+        "🇺🇸 @sorenab1 🔺 236",
+        "🇺🇸 @sorenab1 🔺 237",
+        "🇺🇸 @sorenab1 🔺 238",
+        "🇺🇸 @sorenab1 🔺 240",
+        "🇷🇺 @sorenab1 🔺 241",
+        "🇺🇸 @sorenab1 🔺 242",
+        "🇺🇸 @sorenab1 🔺 243",
+        "🇺🇸 @sorenab1 🔺 244"
+      ],
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "10m0s",
+      "tolerance": 50
+    },
+    {
+      "type": "shadowsocks",
+      "server": "193.29.139.212",
+      "server_port": 8080,
+      "method": "chacha20-ietf-poly1305",
+      "password": "QCXDxuDlTTMD7jtgHUjIoj",
+      "tag": "🇳🇱 @sorenab1 🔺 01"
+    },
+    {
+      "type": "vless",
+      "server": "fi-outgress.cdn.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+          "short_id": "56cf3d9448b626bf"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 02"
+    },
+    {
+      "type": "vmess",
+      "server": "www.gptcloudai.com",
+      "server_port": 443,
+      "uuid": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.gptcloudai.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth?ed#Telegram---GHOFLSHCAN---GHOFLSHDAN"
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 03"
+    },
+    {
+      "type": "vless",
+      "server": "104.224.47.122",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 04"
+    },
+    {
+      "type": "vless",
+      "server": "45.141.119.149",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "swi-mws.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
+          "short_id": "eb13cdb2a5bce514"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 05"
+    },
+    {
+      "type": "vless",
+      "server": "104.20.6.134",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 2560,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 06"
+    },
+    {
+      "type": "vless",
+      "server": "136.148.172.228",
+      "server_port": 443,
+      "uuid": "2fdf0aa3-2133-471b-a20e-c1abcf3fee74",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "ad3b88t.se5.h1clayd.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM",
+          "short_id": "72970fffa25bc747"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 07"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "193.29.139.168",
+      "server_port": 8080,
+      "method": "chacha20-ietf-poly1305",
+      "password": "QCXDxuDlTTMD7jtgHUjIoj",
+      "tag": "🇳🇱 @sorenab1 🔺 08"
+    },
+    {
+      "type": "vless",
+      "server": "216.152.155.194",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 09"
+    },
+    {
+      "type": "vless",
+      "server": "164.5.225.111",
+      "server_port": 443,
+      "uuid": "45e66283-51ea-4184-8104-bef27b73b989",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "6eceedt.tr2.safetunn.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "oRR27NrdJGzUePePlioVeOrSjROlwzTDIqORVGZm4jY",
+          "short_id": "35743ad235e9b7aa"
+        }
+      },
+      "tag": "🇫🇮 @sorenab1 🔺 11"
+    },
+    {
+      "type": "vless",
+      "server": "144.31.235.60",
+      "server_port": 8443,
+      "uuid": "f4826dca-0f6a-4441-9a04-ec25b016eab5",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "sw3.abyssguard.online",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 12"
+    },
+    {
+      "type": "vless",
+      "server": "185.4.114.139",
+      "server_port": 8080,
+      "uuid": "5fc42ee9-d9ac-8f9e-424a-1ab5fad8e503",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "tgju.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis",
+          "short_id": "9aedd2b94769"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 13"
+    },
+    {
+      "type": "vmess",
+      "server": "188.114.96.1",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowsmsidownloads.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth?TELEGRAM--B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub-B2Hub--TELEGRAM",
+        "headers": {
+          "Host": "www.windowsmsidownloads.com"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 15"
+    },
+    {
+      "type": "vless",
+      "server": "fi-outgress.cdn.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+          "short_id": "56cf3d9448b626bf"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 16"
+    },
+    {
+      "type": "vless",
+      "server": "9.247.23.209",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 17"
+    },
+    {
+      "type": "vless",
+      "server": "63.33.112.153",
+      "server_port": 443,
+      "uuid": "3ef6bee2-dfba-4f2f-8248-885178ac17e4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws95-03d6.ir-learn.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv"
+      },
+      "tag": "🇮🇪 @sorenab1 🔺 18"
+    },
+    {
+      "type": "vless",
+      "server": "13.223.100.37",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 19"
+    },
+    {
+      "type": "vless",
+      "server": "fi-outgress.cdn.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+          "short_id": "56cf3d9448b626bf"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 20"
+    },
+    {
+      "type": "vless",
+      "server": "34.255.236.200",
+      "server_port": 443,
+      "uuid": "8ebb90ec-bc3e-4a67-b230-040cb9fd2229",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws23-5f99.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu",
+        "headers": {
+          "Host": "aws23-5f99.ir-learn.com"
+        }
+      },
+      "tag": "🇮🇪 @sorenab1 🔺 22"
+    },
+    {
+      "type": "vless",
+      "server": "195.206.235.139",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "717252g.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
+          "short_id": "d3bd772514c87d28"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "204adda7e3da"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 23"
+    },
+    {
+      "type": "vmess",
+      "server": "104.17.0.1",
+      "server_port": 443,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "vmess.lbw666.dpdns.org",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "max_early_data": 2048,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 24"
+    },
+    {
+      "type": "vless",
+      "server": "195.206.235.110",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "717252g.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
+          "short_id": "d3bd772514c87d28"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "204adda7e3da"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 25"
+    },
+    {
+      "type": "vless",
+      "server": "217.69.174.175",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "04535dt.us8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "UoS8qZ74hP_ECcncCz55lzvlcVss3R7VA0WYZE0YQCY",
+          "short_id": "ba2a3dce62b99092"
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 27"
+    },
+    {
+      "type": "vless",
+      "server": "45.141.119.66",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "swi-mws.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
+          "short_id": "eb13cdb2a5bce514"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 29"
+    },
+    {
+      "type": "vless",
+      "server": "18.211.165.196",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 30"
+    },
+    {
+      "type": "vless",
+      "server": "188.132.174.143",
+      "server_port": 443,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "c739cet.pl6.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "KacNsEOTNhsYhKkrscOSYyaMTpauvoIgUUx9KKDS-GI",
+          "short_id": "4fe1be6dc5eb3a59"
+        }
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 31"
+    },
+    {
+      "type": "vless",
+      "server": "3.168.50.167",
+      "server_port": 443,
+      "uuid": "41a279e7-7547-452e-9d45-fc9ab2756a12",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d1jcauqygny66c.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/upvless",
+        "host": "d1jcauqygny66c.cloudfront.net"
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 32"
+    },
+    {
+      "type": "vless",
+      "server": "5.180.52.135",
+      "server_port": 443,
+      "uuid": "b7ee2aa5-f439-4de9-8cda-17bf5c01155d",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "kz1.yndx-game.com",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "tag": "🇰🇿 @sorenab1 🔺 33"
+    },
+    {
+      "type": "vless",
+      "server": "194.164.31.175",
+      "server_port": 443,
+      "uuid": "3c82bbe9-ad4c-4c13-a0d7-da693881b02f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Vihf0PrVFBwFQKhh5j25gjHFrU9OPjJAuvVcxPSmZ3E",
+          "short_id": "a8f46df4"
+        }
+      },
+      "tag": "🇬🇧 @sorenab1 🔺 35"
+    },
+    {
+      "type": "vless",
+      "server": "194.242.46.101",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "buchacloud.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "O9yxLy77NJhH6PTE3WpGepSfyHFrZ2lodsQ4hgJ6mWE",
+          "short_id": "15a718e184b318cd"
+        }
+      },
+      "tag": "🇷🇴 @sorenab1 🔺 37"
+    },
+    {
+      "type": "vless",
+      "server": "188.255.236.75",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "escloud.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Ec86IJ-TrJgOkDVbyF-z2Ikm691xqWb3Nsze1kH8DQg",
+          "short_id": "1ef6fb49"
+        }
+      },
+      "tag": "🇪🇪 @sorenab1 🔺 38"
+    },
+    {
+      "type": "vless",
+      "server": "edge.bookmai.com",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 39"
+    },
+    {
+      "type": "vless",
+      "server": "13.141.37.239",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "717252g.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
+          "short_id": "d3bd772514c87d28"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "204adda7e3da"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 40"
+    },
+    {
+      "type": "vless",
+      "server": "144.31.150.19",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+          "short_id": "56cf3d9448b626bf"
+        }
+      },
+      "tag": "🇫🇮 @sorenab1 🔺 42"
+    },
+    {
+      "type": "vless",
+      "server": "178.214.127.50",
+      "server_port": 443,
+      "uuid": "4e20435d-755d-49b5-894c-5e068b21389a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "s4z21lap4a.mail.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nxD-AQQE9AvwyyZbE-_MRKROgEIiaiUM_eF-UtpecTg",
+          "short_id": "208fcaa5883d97bb"
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 43"
+    },
+    {
+      "type": "vless",
+      "server": "188.245.51.173",
+      "server_port": 2054,
+      "uuid": "37d5517c-c793-4d5b-a0d4-52b7f0fc3d56",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "urYWV1N_c9XDL_B6Ji2sGJcDsOtBlTR_gsIlL5DYYVE",
+          "short_id": "c3d4e5f6"
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 44"
+    },
+    {
+      "type": "vmess",
+      "server": "145.239.55.210",
+      "server_port": 80,
+      "uuid": "9315d5cd-56fd-40c9-83c8-d5a26aaded8f",
+      "alter_id": 0,
+      "security": "auto",
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "google.whatsapp.snapp.torob.basalam.fortresshost.ir."
+        }
+      },
+      "tag": "🇫🇷 @sorenab1 🔺 45"
+    },
+    {
+      "type": "vless",
+      "server": "136.148.172.228",
+      "server_port": 443,
+      "uuid": "64f59576-d568-4ef5-a041-83aad7f48f99",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "ad3b88t.se5.h1clayd.shop",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9sETnOcz2p5pbH57mEmUWYbW6iKx9efc9ScWZjhBLgM",
+          "short_id": "72970fffa25bc747"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 46"
+    },
+    {
+      "type": "vless",
+      "server": "195.206.235.163",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "15b171g.nl7.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE",
+          "short_id": "50a749f0eccb628c"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "5b79e8a94241"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 48"
+    },
+    {
+      "type": "vless",
+      "server": "104.164.82.74",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇬🇧 @sorenab1 🔺 50"
+    },
+    {
+      "type": "vless",
+      "server": "104.224.47.183",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 51"
+    },
+    {
+      "type": "vless",
+      "server": "65.9.95.124",
+      "server_port": 443,
+      "uuid": "8b2768b4-6568-4bb5-a8eb-4f854e811447",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d23br0fn2cyr09.cloudfront.net",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/",
+        "host": "d23br0fn2cyr09.cloudfront.net"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 52"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.34.106",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 53"
+    },
+    {
+      "type": "vless",
+      "server": "91.107.247.173",
+      "server_port": 2083,
+      "uuid": "c05d3961-78e2-4f9a-c80b-700b2d297d7d",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "sino.bestsellers1.site",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/"
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 54"
+    },
+    {
+      "type": "vless",
+      "server": "149.88.107.40",
+      "server_port": 8443,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "adfstat.yandex.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      },
+      "tag": "🇸🇬 @sorenab1 🔺 55"
+    },
+    {
+      "type": "vless",
+      "server": "216.167.119.178",
+      "server_port": 40410,
+      "uuid": "0ef50eb6-5115-4809-8092-ae42e254aa83",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "explore.amd.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "wjtEpjV0phpqGgcRiq6B4ReVdJfCxaVW-SHCQVBi4mw",
+          "short_id": "d24288ca"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 56"
+    },
+    {
+      "type": "vless",
+      "server": "install.bexmal.ir",
+      "server_port": 8080,
+      "uuid": "5fc42ee9-d9ac-8f9e-424a-1ab5fad8e503",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "tgju.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "VWvCT973Kwpyvyv1Lt0OvobOQOl6I3QAPRHx4xheSis",
+          "short_id": "9aedd2b94769"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 57"
+    },
+    {
+      "type": "vless",
+      "server": "163.245.42.56",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇫🇷 @sorenab1 🔺 58"
+    },
+    {
+      "type": "vmess",
+      "server": "104.16.0.1",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "104.16.0.1",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/",
+        "headers": {
+          "Host": "v2ray1.dozapp.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 60"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.33.59",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 61"
+    },
+    {
+      "type": "vless",
+      "server": "13.141.37.212",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "15b171g.nl7.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE",
+          "short_id": "50a749f0eccb628c"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "5b79e8a94241"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 62"
+    },
+    {
+      "type": "vless",
+      "server": "45.141.119.66",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "swi-mws.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
+          "short_id": "eb13cdb2a5bce514"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 64"
+    },
+    {
+      "type": "vless",
+      "server": "107.21.127.129",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 65"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.70.228",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 66"
+    },
+    {
+      "type": "vless",
+      "server": "196.245.153.111",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "76574ct.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9zW5lTDbs9svY-lzlPp-pq0j2Sr6g031SY0E-3xSHDc",
+          "short_id": "2ca59bdc5121f921"
+        }
+      },
+      "tag": "🇸🇰 @sorenab1 🔺 67"
+    },
+    {
+      "type": "vless",
+      "server": "3.97.54.16",
+      "server_port": 443,
+      "uuid": "f08dd7d5-13d4-4bfa-9796-248feb4d1796",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws21-d83b.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2"
+      },
+      "tag": "🇨🇦 @sorenab1 🔺 68"
+    },
+    {
+      "type": "vless",
+      "server": "nl-globalcdn.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl-globalcdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "uFBRHtAheJie6q5FT2yUwIPslSOBwoZb9uZzsolSKTE",
+          "short_id": "c68cb2aa8432aeb8"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 69"
+    },
+    {
+      "type": "vless",
+      "server": "172.67.156.147",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 70"
+    },
+    {
+      "type": "vless",
+      "server": "185.126.66.96",
+      "server_port": 24450,
+      "uuid": "cefdbe02-105f-4b6c-89ec-dffae73de9a6",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "84-38-184-32.sslip.io",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/region-2",
+        "headers": {
+          "Host": "84-38-184-32.sslip.io"
+        }
+      },
+      "tag": "🇷🇺 @sorenab1 🔺 71"
+    },
+    {
+      "type": "vmess",
+      "server": "188.114.96.1",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowsmsidownloads.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth",
+        "headers": {
+          "Host": "www.windowsmsidownloads.com"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 73"
+    },
+    {
+      "type": "vless",
+      "server": "9.247.23.209",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 74"
+    },
+    {
+      "type": "vless",
+      "server": "13.61.204.146",
+      "server_port": 443,
+      "uuid": "63c3eab5-4333-463c-aaff-e2b1dfbadad5",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws92-a1f3.ir-learn.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=u8zmbhdn7zk43f552yzlxctyfd50wgzy5g0hp8amn01wxgymuu39vsvqvvpdot3n",
+        "headers": {
+          "Host": "aws92-a1f3.ir-learn.com"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 76"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.34.106",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 77"
+    },
+    {
+      "type": "vless",
+      "server": "65.9.95.124",
+      "server_port": 443,
+      "uuid": "8b2768b4-6568-4bb5-a8eb-4f854e811447",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d23br0fn2cyr09.cloudfront.net",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 78"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.6.186",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "safari"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 80"
+    },
+    {
+      "type": "vmess",
+      "server": "216.106.178.233",
+      "server_port": 1270,
+      "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "xmfhlpy.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 81"
+    },
+    {
+      "type": "vless",
+      "server": "news.zoom.us",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 82"
+    },
+    {
+      "type": "vless",
+      "server": "63.33.112.153",
+      "server_port": 443,
+      "uuid": "3ef6bee2-dfba-4f2f-8248-885178ac17e4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws95-03d6.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=5kap2udvc1mknx3k3idr8b2qftfu9tt4yf34tfjwj1ywglwzftk3r3yotu1sstbv"
+      },
+      "tag": "🇮🇪 @sorenab1 🔺 85"
+    },
+    {
+      "type": "vless",
+      "server": "143.246.201.69",
+      "server_port": 8446,
+      "uuid": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.proserve.nl",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "GqsTslB2ay1iUS_FprIQ2lwelI5z96x_wExnU74dEgA",
+          "short_id": "cd3ade0b0177207c"
+        }
+      },
+      "tag": "🇫🇮 @sorenab1 🔺 86"
+    },
+    {
+      "type": "vless",
+      "server": "45.86.158.235",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "717252g.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
+          "short_id": "d3bd772514c87d28"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "204adda7e3da"
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 87"
+    },
+    {
+      "type": "vless",
+      "server": "203.227.191.97",
+      "server_port": 443,
+      "uuid": "a816c16c-e49c-4504-b57c-8b984ba79c65",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Q_N-kqitydYrE6X3Z4luYHH2YFpE1aIK8sd9hcOP03w",
+          "short_id": "48a23b8e56c6a285"
+        }
+      },
+      "tag": "🇰🇷 @sorenab1 🔺 88"
+    },
+    {
+      "type": "vless",
+      "server": "65.9.95.124",
+      "server_port": 443,
+      "uuid": "8b2768b4-6568-4bb5-a8eb-4f854e811447",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d23br0fn2cyr09.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 90"
+    },
+    {
+      "type": "vless",
+      "server": "65.9.95.124",
+      "server_port": 443,
+      "uuid": "8b2768b4-6568-4bb5-a8eb-4f854e811447",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d23br0fn2cyr09.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/",
+        "host": "d23br0fn2cyr09.cloudfront.net"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 91"
+    },
+    {
+      "type": "vless",
+      "server": "196.245.153.92",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "717252g.nl8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "PD8Jdlg3xB9QY--jwQjp8PFPzCS8-Oryw6-HWBcHMFU",
+          "short_id": "d3bd772514c87d28"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "204adda7e3da"
+      },
+      "tag": "🇸🇰 @sorenab1 🔺 93"
+    },
+    {
+      "type": "vless",
+      "server": "104.224.47.223",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 94"
+    },
+    {
+      "type": "vless",
+      "server": "34.193.236.87",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 95"
+    },
+    {
+      "type": "vless",
+      "server": "217.69.174.175",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "0592efg.us8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk",
+          "short_id": "bd8f712209a9c283"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "99f2107b03f8"
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 96"
+    },
+    {
+      "type": "vless",
+      "server": "135.126.72.14",
+      "server_port": 443,
+      "uuid": "f3fc37d0-262c-4545-bfb6-89905405ed14",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.wikipedia.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "dY1BlEfqsT3LNPjCkXoPL81jXjR3Pw7x0d6V4J-_bzk",
+          "short_id": "8c2a1950542261ea"
+        }
+      },
+      "tag": "🇮🇳 @sorenab1 🔺 97"
+    },
+    {
+      "type": "vless",
+      "server": "141.193.213.20",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 98"
+    },
+    {
+      "type": "vless",
+      "server": "104.224.47.123",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 99"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.33.59",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 100"
+    },
+    {
+      "type": "vless",
+      "server": "51.255.37.164",
+      "server_port": 443,
+      "uuid": "b9bfa54d-bc44-4592-a6d6-89a9665d286f",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇫🇷 @sorenab1 🔺 101"
+    },
+    {
+      "type": "vmess",
+      "server": "104.17.135.117",
+      "server_port": 443,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "vmess.lbw666.dpdns.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 102"
+    },
+    {
+      "type": "vless",
+      "server": "98.142.251.115",
+      "server_port": 443,
+      "uuid": "2beff321-b4f8-43f9-ad90-a78833749406",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ZvC8yC7lAmp7WPwUhcy6LLauM8O-gMmUpBh6kJQO8QA",
+          "short_id": "f7f234377cf6af72"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 104"
+    },
+    {
+      "type": "vless",
+      "server": "104.224.47.158",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 105"
+    },
+    {
+      "type": "vless",
+      "server": "172.67.156.147",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws#TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 2560,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 107"
+    },
+    {
+      "type": "vmess",
+      "server": "172.67.153.127",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowsmsidownloads.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "headers": {
+          "Host": "www.windowsmsidownloads.com"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 109"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.0.87",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 110"
+    },
+    {
+      "type": "vless",
+      "server": "196.196.149.4",
+      "server_port": 443,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "da1c91t.es2.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "DvIWL_JHH5bv-kBzbR9S6J64hzTmYDg78FsxklNqJlQ",
+          "short_id": "495b02e4ce9bacd3"
+        }
+      },
+      "tag": "🇪🇸 @sorenab1 🔺 111"
+    },
+    {
+      "type": "vless",
+      "server": "pnldir.connectads.ir",
+      "server_port": 2054,
+      "uuid": "37d5517c-c793-4d5b-a0d4-52b7f0fc3d56",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "urYWV1N_c9XDL_B6Ji2sGJcDsOtBlTR_gsIlL5DYYVE",
+          "short_id": "c3d4e5f6"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 112"
+    },
+    {
+      "type": "vmess",
+      "server": "104.16.0.1",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "v2ray1.dozapp.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/"
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 114"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.34.106",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 116"
+    },
+    {
+      "type": "vmess",
+      "server": "104.21.3.99",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowsmsidownloads.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth"
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 117"
+    },
+    {
+      "type": "vless",
+      "server": "196.196.149.4",
+      "server_port": 443,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "ec5a2bg.es2.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "1NW9DQLSRIp0w5yRRxl6MIBwfG9N_qFC_wmOeLxZRy8",
+          "short_id": "5bdc33e6167b1475"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "fbff9296e4c2"
+      },
+      "tag": "🇪🇸 @sorenab1 🔺 118"
+    },
+    {
+      "type": "vless",
+      "server": "143.246.195.56",
+      "server_port": 8448,
+      "uuid": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.loopia.se",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "ipT42Jd5c_HMbbi-x0Qt12BGl2lGfJuZ5Im87DMfNGI",
+          "short_id": "497b9fa9b6050f45"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 119"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.219.160",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 121"
+    },
+    {
+      "type": "vless",
+      "server": "172.67.156.147",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 122"
+    },
+    {
+      "type": "vless",
+      "server": "81.180.93.162",
+      "server_port": 858,
+      "uuid": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mobile.telekom.ro",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "pkXw-bIo_cCG58wzJX_U2IDxnLnrevJk3Zdo4ft2eTE",
+          "short_id": "b25fad35f7a026d8"
+        }
+      },
+      "tag": "🇷🇴 @sorenab1 🔺 123"
+    },
+    {
+      "type": "vless",
+      "server": "216.152.155.73",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 124"
+    },
+    {
+      "type": "vless",
+      "server": "185.206.170.102",
+      "server_port": 443,
+      "uuid": "da0c11c7-d837-4727-a018-ee7ae38be7bd",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "dKE4kAMr8YkxL_kSwgzLKu0QGU8C8iPrfgb09zRhfg8",
+          "short_id": "bf073f62c1c2f9d3"
+        }
+      },
+      "tag": "🇨🇦 @sorenab1 🔺 125"
+    },
+    {
+      "type": "vless",
+      "server": "216.152.155.200",
+      "server_port": 52014,
+      "uuid": "652c1a22-1b2a-42f0-8b01-16de5ca99da3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "cloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "random"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s",
+          "short_id": "d4b7e8c1a9f2b3e5"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 127"
+    },
+    {
+      "type": "vless",
+      "server": "144.31.179.119",
+      "server_port": 443,
+      "uuid": "f1922178-9f16-4084-ba86-a4c36831e439",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "api.orechkin.store",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Zrh8lk7L4wkWip7j92LIEjnymNQJpyolDl_9-CqPtUk",
+          "short_id": "a010989006a71b7d"
+        }
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 128"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.70.228",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 129"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.219.160",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 131"
+    },
+    {
+      "type": "vmess",
+      "server": "172.67.153.127",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowsmsidownloads.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth",
+        "headers": {
+          "Host": "www.windowsmsidownloads.com"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 135"
+    },
+    {
+      "type": "vless",
+      "server": "news.zoom.us",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 512,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 136"
+    },
+    {
+      "type": "vmess",
+      "server": "162.159.140.245",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "v2ray1.dozapp.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/",
+        "headers": {
+          "Host": "v2ray1.dozapp.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 137"
+    },
+    {
+      "type": "vmess",
+      "server": "104.24.0.1",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "v2ray1.dozapp.xyz",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/",
+        "headers": {
+          "Host": "v2ray1.dozapp.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 138"
+    },
+    {
+      "type": "vless",
+      "server": "104.26.13.54",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 2560,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 139"
+    },
+    {
+      "type": "vless",
+      "server": "5.180.20.205",
+      "server_port": 10443,
+      "uuid": "be0b86c7-0784-4f34-8776-10f8410d9220",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "kz1.myspeedytest.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "3iQcZzGuajRuGh2aR9Px1mRUQ7jQ7PU_5e_gZOaK7kY",
+          "short_id": "34dcdcbf662be8f8"
+        }
+      },
+      "tag": "🇰🇿 @sorenab1 🔺 142"
+    },
+    {
+      "type": "vless",
+      "server": "leviko-se0632.shopingggg.ir",
+      "server_port": 443,
+      "uuid": "63c3eab5-4333-463c-aaff-e2b1dfbadad5",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws92-a1f3.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=u8zmbhdn7zk43f552yzlxctyfd50wgzy5g0hp8amn01wxgymuu39vsvqvvpdot3n"
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 143"
+    },
+    {
+      "type": "vless",
+      "server": "65.9.95.124",
+      "server_port": 443,
+      "uuid": "8b2768b4-6568-4bb5-a8eb-4f854e811447",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "d23br0fn2cyr09.cloudfront.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "httpupgrade",
+        "path": "/",
+        "host": "d23br0fn2cyr09.cloudfront.net"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 144"
+    },
+    {
+      "type": "vless",
+      "server": "welcome.klikvps.ru",
+      "server_port": 443,
+      "uuid": "01717139-0d84-43c7-943e-11e57c477eb0",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "welcome.klikvps.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "qq"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "m6X2_QbKUWAY1tIMWDJoqauPMTFG7FudYL4hG2sp7XU",
+          "short_id": "b878ae6472188818"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 145"
+    },
+    {
+      "type": "vless",
+      "server": "fi-outgress.cdn.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fi-outgress.cdn.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "9wwyOpRPvpdPCyzLiV_6HQNG8gJdpFkrw0oyS0FcCww",
+          "short_id": "56cf3d9448b626bf"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 146"
+    },
+    {
+      "type": "vless",
+      "server": "194.238.79.86",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "15b171g.nl7.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zbz--PMjcIC4Ggr3j-ibDf0fzXRTj0lM_HzjPJyMkVE",
+          "short_id": "50a749f0eccb628c"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "5b79e8a94241"
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 147"
+    },
+    {
+      "type": "vless",
+      "server": "172.67.156.147",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws#TELEGRAM—MARAMBASHI—MARAMBASHI—MARAMBASHI—MARAMBASHI",
+        "max_early_data": 2560,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 148"
+    },
+    {
+      "type": "vless",
+      "server": "140.99.164.184",
+      "server_port": 443,
+      "uuid": "0a769f28-2789-49bf-97ce-e7d6bb736577",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ubuntu.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "4EvWElXORymcSnAccMgLPWP3NJBhR9DQpTi3bfsUSk8",
+          "short_id": "d99d912db48510d1"
+        }
+      },
+      "tag": "🇧🇷 @sorenab1 🔺 149"
+    },
+    {
+      "type": "vless",
+      "server": "de-tube-02.wl-hub.stre4m.net",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 151"
+    },
+    {
+      "type": "vless",
+      "server": "swi-mws.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "swi-mws.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
+          "short_id": "eb13cdb2a5bce514"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 152"
+    },
+    {
+      "type": "vless",
+      "server": "sweet.concentration.workers.dev",
+      "server_port": 443,
+      "uuid": "429f67ae-ae34-4126-84c7-edfec0612cab",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "sweet.concentration.workers.dev",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/SVNET",
+        "headers": {
+          "Host": "sweet.concentration.workers.dev"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 153"
+    },
+    {
+      "type": "vless",
+      "server": "swi-mws.msemse.ru",
+      "server_port": 443,
+      "uuid": "06285b43-b428-4512-9e49-715154406d4a",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "swi-mws.msemse.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "nwdK4xjPOyzJol-WvLA1IxL9hdXmOJp7W6KOXWY2yyw",
+          "short_id": "eb13cdb2a5bce514"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 156"
+    },
+    {
+      "type": "vmess",
+      "server": "www.gptcloudai.com",
+      "server_port": 443,
+      "uuid": "e70a5b70-f63c-4450-af8b-94990cdf80c0",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.gptcloudai.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth",
+        "headers": {
+          "Host": "www.gptcloudai.com"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 157"
+    },
+    {
+      "type": "vless",
+      "server": "aws23-5f99.ir-learn.com",
+      "server_port": 443,
+      "uuid": "8ebb90ec-bc3e-4a67-b230-040cb9fd2229",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws23-5f99.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=zeycbuposcufu3uki6vctw6uicg7idwpngkik274sbbbs2jbrfsxp5mg3kp4txzu"
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 158"
+    },
+    {
+      "type": "vless",
+      "server": "lay-prairie-corporation-lines.trycloudflare.com",
+      "server_port": 443,
+      "uuid": "73cb2e66-0fe3-463d-96b5-ddc2ffbb7050",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lay-prairie-corporation-lines.trycloudflare.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/AXiiovrXQp"
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 159"
+    },
+    {
+      "type": "vless",
+      "server": "aws21-d83b.ir-learn.com",
+      "server_port": 443,
+      "uuid": "f08dd7d5-13d4-4bfa-9796-248feb4d1796",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws21-d83b.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=42hmzzz2v1kyfm8bfyhl8vmo8g4969y3upt3qkqvxzbv7lots91lap980apo24b2",
+        "headers": {
+          "Host": "aws21-d83b.ir-learn.com"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 160"
+    },
+    {
+      "type": "vmess",
+      "server": "www.windowssearchtools.com",
+      "server_port": 443,
+      "uuid": "ba1116e2-8c2f-4e3d-8e50-c954360cf970",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.windowssearchtools.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth",
+        "headers": {
+          "Host": "www.windowssearchtools.com"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 161"
+    },
+    {
+      "type": "vless",
+      "server": "de-tube-03.wl-hub.stre4m.net",
+      "server_port": 443,
+      "uuid": "67289a8d-0af5-40cb-84ba-8574bf65650e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "mother-earth.fyi",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc",
+          "short_id": ""
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 162"
+    },
+    {
+      "type": "vless",
+      "server": "144.31.217.127",
+      "server_port": 443,
+      "uuid": "44674be3-f15e-4be9-9f87-4e9b3ded106f",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "neaf2fd.meshstatic.uk",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "0i_3nil6CswXhfaGCDcvTnpazWsXt6g3odPoMnIbcRs",
+          "short_id": "963e48fffa28d49f"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "e5a7bdb1f8ee"
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 163"
+    },
+    {
+      "type": "vless",
+      "server": "13.61.204.146",
+      "server_port": 443,
+      "uuid": "63c3eab5-4333-463c-aaff-e2b1dfbadad5",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "aws92-a1f3.ir-learn.com",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Cpanel/Api/Logs/key=u8zmbhdn7zk43f552yzlxctyfd50wgzy5g0hp8amn01wxgymuu39vsvqvvpdot3n"
+      },
+      "tag": "🇸🇪 @sorenab1 🔺 164"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "34.245.193.127",
+      "server_port": 443,
+      "method": "2022-blake3-chacha20-poly1305",
+      "password": "crQ/u2yhYOftKw1W41dny4lMF2Zhsb31kBK3OgaNCd8=",
+      "tag": "🇮🇪 @sorenab1 🔺 165"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "57.128.141.208",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇬🇧 @sorenab1 🔺 166"
+    },
+    {
+      "type": "vless",
+      "server": "195.123.221.36",
+      "server_port": 443,
+      "uuid": "81cd8b38-b317-486b-a69c-2f826a37554e",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "gateway.icloud.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "VipZwLaadvfQx9wOY2H7YdTInaxy51QW56Bmfe2KQ24",
+          "short_id": "946d06b6b1377d54"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 170"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "152.53.1.57",
+      "server_port": 8388,
+      "method": "chacha20-ietf-poly1305",
+      "password": "AdawffFMHymlasRb0VOP3HFf7sTG5sJx",
+      "tag": "🇦🇹 @sorenab1 🔺 171"
+    },
+    {
+      "type": "vless",
+      "server": "188.132.174.143",
+      "server_port": 443,
+      "uuid": "55bd4521-3f45-4749-9855-6f37d0140984",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "dc56f0g.pl6.hopnode.icu",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "edge"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TYZ5XAp6nBsEM8Y0T5uVU47LW3f-lV2X6SPAXDfqX2E",
+          "short_id": "943707aa6d8f9300"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "f285e2f0f29d"
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 172"
+    },
+    {
+      "type": "vless",
+      "server": "leviko-nl1622.shopingggg.ir",
+      "server_port": 443,
+      "uuid": "9f6cb107-93db-4b1a-baf8-8b557d9f0921",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.asus.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8",
+          "short_id": "b79e34c67850ba15"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 174"
+    },
+    {
+      "type": "vless",
+      "server": "171.22.119.36",
+      "server_port": 443,
+      "uuid": "f6644fe1-9626-421b-8d8b-e315f9d41e9c",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "de2.autoparts244.net",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "5BLrUp466bsSIpboNRvJ9NUco_LNqefrby3jnf7Y13Q",
+          "short_id": "5f7ef86779404373"
+        }
+      },
+      "tag": "🇩🇪 @sorenab1 🔺 175"
+    },
+    {
+      "type": "vless",
+      "server": "48.102.167.68",
+      "server_port": 443,
+      "uuid": "9f6cb107-93db-4b1a-baf8-8b557d9f0921",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.asus.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8",
+          "short_id": "b79e34c67850ba15"
+        }
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 176"
+    },
+    {
+      "type": "vless",
+      "server": "44.221.106.173",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 178"
+    },
+    {
+      "type": "vless",
+      "server": "82.148.239.211",
+      "server_port": 443,
+      "uuid": "bbc9327b-666a-42c2-b6df-0e41f4ca2322",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "de10-ru.node.aleque-cdn.net",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/entry/aleque/de10",
+        "headers": {
+          "Host": "de10-ru.node.aleque-cdn.net"
+        }
+      },
+      "tag": "🇷🇺 @sorenab1 🔺 179"
+    },
+    {
+      "type": "vmess",
+      "server": "104.21.3.99",
+      "server_port": 443,
+      "uuid": "80be2deb-3b27-4775-9bd1-7f2a2b9c261b",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "104.21.3.99",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/truth",
+        "headers": {
+          "Host": "www.windowsmsidownloads.com"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 181"
+    },
+    {
+      "type": "vless",
+      "server": "194.135.34.12",
+      "server_port": 443,
+      "uuid": "823cd1e4-52c6-523a-a7fa-d8bef2632dfa",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "media.kadrsevera.ru",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "Vw-itbcarlyNZSp46YUDzEb9bH8NlqqeAcPn0LclrVM",
+          "short_id": "2294b27a302641a0"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": ""
+      },
+      "tag": "🇹🇷 @sorenab1 🔺 182"
+    },
+    {
+      "type": "vless",
+      "server": "47.251.163.147",
+      "server_port": 443,
+      "uuid": "0aa4c943-cb18-4c8c-80be-34424b93ee29",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "MMrWC_Whh5pSNr4KM9D7X8FqLHsvdIt7qBk44mP2OVA",
+          "short_id": "d981ca1f40d41290"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 183"
+    },
+    {
+      "type": "vless",
+      "server": "142.249.63.51",
+      "server_port": 443,
+      "uuid": "e627a516-1933-4eb0-aab9-8bc5083ddc7c",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.apple.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "0D-2QEVYRsETU6kMLm5O89Y01P8hiXqCaaOGxvzyeD4",
+          "short_id": "75f8e8aa8cebf3d9"
+        }
+      },
+      "tag": "🇸🇬 @sorenab1 🔺 184"
+    },
+    {
+      "type": "vless",
+      "server": "16.216.65.71",
+      "server_port": 8314,
+      "uuid": "b26ede7c-b82f-4ad1-8635-e09f75b42323",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "mPzSxJ8V-0t3VFYpoqyeyEr_gFlodSVuREJfhsB5lAA",
+          "short_id": "ee0263689c974c50"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 185"
+    },
+    {
+      "type": "vless",
+      "server": "9.247.54.226",
+      "server_port": 443,
+      "uuid": "cda0862a-0f87-4be9-8ed8-1d0c9e382839",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "0592efg.us8.h1clayd.click",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "cO3wYHISTeorXcM8ffaDCDdqZ-olBQL-GyZqb-W7rTk",
+          "short_id": "bd8f712209a9c283"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "99f2107b03f8"
+      },
+      "tag": "🇳🇱 @sorenab1 🔺 189"
+    },
+    {
+      "type": "vless",
+      "server": "141.193.213.21",
+      "server_port": 2096,
+      "uuid": "76fbf097-5e11-4d39-9cb5-838960308c98",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "specialforces.asia",
+        "alpn": [
+          "h2"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 2560,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "specialforces.asia"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 191"
+    },
+    {
+      "type": "vless",
+      "server": "172.67.247.113",
+      "server_port": 2083,
+      "uuid": "bd6c11e0-0233-4fb1-ba97-8d5f16d7155f",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "site.check-looks.space",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI",
+        "max_early_data": 512,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "site.check-looks.space"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 192"
+    },
+    {
+      "type": "vless",
+      "server": "f-input-1.kryvento.ir",
+      "server_port": 443,
+      "uuid": "f45a9021-3ce4-419b-9c43-c1f1703ee168",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "f-output-1.kryvento.ir",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 193"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "172.111.36.156",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 194"
+    },
+    {
+      "type": "vless",
+      "server": "198.35.47.129",
+      "server_port": 443,
+      "uuid": "f65b5a08-089d-4b82-b8c1-bb7e613d13ee",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "us.koude.win",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/warp",
+        "headers": {
+          "Host": "us.koude.win"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 195"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "67.220.73.178",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 196"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "172.111.36.9",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 197"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "46.105.222.156",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇫🇷 @sorenab1 🔺 198"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "172.99.189.64",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇫🇷 @sorenab1 🔺 199"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "108.181.121.170",
+      "server_port": 443,
+      "method": "chacha20-ietf-poly1305",
+      "password": "qItG8SueYQcP",
+      "tag": "🇪🇸 @sorenab1 🔺 200"
+    },
+    {
+      "type": "vless",
+      "server": "91.198.108.17",
+      "server_port": 8447,
+      "uuid": "fd2d497a-8aa5-4786-a0ef-5ac778d249f3",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.cooolbox.bg",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "H3aBR-zxGnfYG1Ikf85t5CXXluYXCGYXxUA10P1Bmiw",
+          "short_id": "44087498a48b1bce"
+        }
+      },
+      "tag": "🇦🇲 @sorenab1 🔺 201"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "38.91.101.201",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 202"
+    },
+    {
+      "type": "vless",
+      "server": "3.238.186.230",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 204"
+    },
+    {
+      "type": "vless",
+      "server": "104.18.2.92",
+      "server_port": 443,
+      "uuid": "538193f3-8f09-483f-9a0c-4ee2b2af9d0e",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "abibas.nl.eu.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/l33tLhx0SFASG4l9FERJ1g",
+        "headers": {
+          "Host": "abibas.nl.eu.org"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 205"
+    },
+    {
+      "type": "vless",
+      "server": "44.200.156.143",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 206"
+    },
+    {
+      "type": "vless",
+      "server": "100.63.77.2",
+      "server_port": 52784,
+      "uuid": "04fa7947-c1e9-4739-898b-1c5236851277",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "wwwqa.microsoft.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "TXRffrRQbk-exwQVs4VfI686Hj9-ILd8m5japIazLn8",
+          "short_id": "972f"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 207"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.46.87",
+      "server_port": 443,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lunex.zonexbest.xyz",
+        "alpn": [
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Lunex",
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 208"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.46.87",
+      "server_port": 443,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lunex.zonexbest.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Lunex",
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 209"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "142.202.49.108",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 210"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.46.87",
+      "server_port": 443,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lunex.zonexbest.xyz",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Lunex",
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 211"
+    },
+    {
+      "type": "vmess",
+      "server": "104.16.0.1",
+      "server_port": 443,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "104.16.0.1",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws",
+        "max_early_data": 2048,
+        "early_data_header_name": "Sec-WebSocket-Protocol",
+        "headers": {
+          "Host": "vmess.lbw666.dpdns.org"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 212"
+    },
+    {
+      "type": "vless",
+      "server": "8.210.92.38",
+      "server_port": 443,
+      "uuid": "4fc9dc3d-0d57-49e7-9bc0-e323165241bf",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.ebay.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA",
+          "short_id": "d78318845237d9a9"
+        }
+      },
+      "tag": "🇭🇰 @sorenab1 🔺 216"
+    },
+    {
+      "type": "vmess",
+      "server": "cf.877771.xyz",
+      "server_port": 443,
+      "uuid": "0cf6d970-3f1d-4aae-a989-92a8f76ae3db",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "vmess.lbw666.dpdns.org",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/ws"
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 217"
+    },
+    {
+      "type": "vmess",
+      "server": "89.44.193.52",
+      "server_port": 443,
+      "uuid": "34417210-fdd7-4168-f99f-9b68e8874a7d",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "zhongya.glnyhlgc.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/7788/secret"
+      },
+      "tag": "🇰🇿 @sorenab1 🔺 218"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.46.87",
+      "server_port": 443,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lunex.zonexbest.xyz",
+        "alpn": [
+          "h3"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Lunex",
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 221"
+    },
+    {
+      "type": "vmess",
+      "server": "172.67.161.144",
+      "server_port": 8443,
+      "uuid": "60441548-b68e-43b2-8191-e3b884be4b3c",
+      "alter_id": 0,
+      "security": "auto",
+      "tls": {
+        "enabled": true,
+        "server_name": "172.67.161.144",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/lMnsZUN4/",
+        "headers": {
+          "Host": "v2ray1.dozapp.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 224"
+    },
+    {
+      "type": "vless",
+      "server": "23.144.124.76",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 225"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.34.106",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 227"
+    },
+    {
+      "type": "vless",
+      "server": "ercefigyhlynzpzaax.ffssslsonline.buzz",
+      "server_port": 443,
+      "uuid": "6fd67056-b936-4e7c-bf43-fc4b69c965d8",
+      "flow": "xtls-rprx-vision",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "fastcdn.hoyoverse.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "zgkTzXOw0NXuaQVKrsWDyMf63cnJ8vuXSctDRDWIYxg",
+          "short_id": "586d97f1697041"
+        }
+      },
+      "tag": "🇪🇺 @sorenab1 🔺 228a"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.33.59",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 229"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.76.96",
+      "server_port": 443,
+      "uuid": "8344360f-0349-4784-a19f-33fd92e89389",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "sync.2ml.bid",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "v3-direct"
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 231"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "91.134.35.106",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇫🇷 @sorenab1 🔺 232"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.46.87",
+      "server_port": 443,
+      "uuid": "1bcc3093-5dc5-45a1-becc-4bf133cb1267",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "lunex.zonexbest.xyz",
+        "alpn": [
+          "h3"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/Lunex?ed#Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET",
+        "headers": {
+          "Host": "lunex.zonexbest.xyz"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 233"
+    },
+    {
+      "type": "vless",
+      "server": "104.21.34.106",
+      "server_port": 443,
+      "uuid": "4e4f1f70-5e56-4a76-bb9d-db087f4690c4",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "jp3.yohototo.top",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "ios"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/tyxyws",
+        "headers": {
+          "Host": "jp3.yohototo.top"
+        }
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 234"
+    },
+    {
+      "type": "vless",
+      "server": "104.19.28.32",
+      "server_port": 443,
+      "uuid": "8344360f-0349-4784-a19f-33fd92e89389",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "sync.2ml.bid",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        }
+      },
+      "transport": {
+        "type": "grpc",
+        "service_name": "v3-direct"
+      },
+      "tag": "🇺🇸 @sorenab1 🔺 235"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "38.107.226.194",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 236"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "67.220.95.38",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 237"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "169.197.141.214",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 238"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "67.220.74.31",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 240"
+    },
+    {
+      "type": "vless",
+      "server": "178.236.242.242",
+      "server_port": 443,
+      "uuid": "bbc9327b-666a-42c2-b6df-0e41f4ca2322",
+      "packet_encoding": "xudp",
+      "tls": {
+        "enabled": true,
+        "server_name": "nl7-ru.node.aleque-cdn.net",
+        "alpn": [
+          "h2",
+          "http/1.1"
+        ],
+        "utls": {
+          "enabled": true,
+          "fingerprint": "firefox"
+        }
+      },
+      "transport": {
+        "type": "ws",
+        "path": "/entry/aleque/nl7",
+        "headers": {
+          "Host": "nl7-ru.node.aleque-cdn.net"
+        }
+      },
+      "tag": "🇷🇺 @sorenab1 🔺 241"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "162.251.60.31",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 242"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "142.202.48.122",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 243"
+    },
+    {
+      "type": "shadowsocks",
+      "server": "162.251.60.67",
+      "server_port": 19999,
+      "method": "aes-256-gcm",
+      "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+      "tag": "🇺🇸 @sorenab1 🔺 244"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "action": "sniff"
+      },
+      {
+        "protocol": "dns",
+        "action": "hijack-dns"
+      },
+      {
+        "clash_mode": "@SORENAB1",
+        "outbound": "ᴛɢ➜@sorenab1"
+      },
+      {
+        "network": "udp",
+        "port": [
+          80,
+          443
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-malware",
+          "geoip-malware",
+          "geosite-phishing",
+          "geoip-phishing",
+          "geosite-cryptominers",
+          "geosite-category-ads-all"
+        ],
+        "action": "reject"
+      },
+      {
+        "rule_set": [
+          "geosite-ir",
+          "geoip-ir"
+        ],
+        "outbound": "direct"
+      }
+    ],
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "geosite-malware",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-malware.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-malware",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-malware.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-phishing",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-phishing.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-phishing",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-phishing.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-cryptominers",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cryptominers.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-category-ads-all",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ads-all.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geosite-ir",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-ir.srs",
+        "download_detour": "direct"
+      },
+      {
+        "type": "remote",
+        "tag": "geoip-ir",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ir.srs",
+        "download_detour": "direct"
+      }
+    ],
+    "final": "ᴛɢ➜@sorenab1",
+    "auto_detect_interface": true,
+    "default_domain_resolver": {
+      "server": "dns-direct",
+      "strategy": "prefer_ipv4",
+      "rewrite_ttl": 60
+    }
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true,
+      "store_fakeip": true
+    },
+    "clash_api": {
+      "external_controller": "127.0.0.1:9090",
+      "external_ui": "ui",
+      "external_ui_download_url": "https://github.com/MetaCubeX/metacubexd/archive/refs/heads/gh-pages.zip",
+      "external_ui_download_detour": "direct",
+      "default_mode": "SMART MODE"
+    }
+  }
+}
